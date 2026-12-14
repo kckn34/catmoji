@@ -72,8 +72,11 @@ function refresh(redraw=true){
   const kind=['shirt',part,'hair','bg'][tab];
   const names=kind==='shirt'?clothes.map(k=>k[0]):kind==='bg'?backgrounds:accessories[kind];
   let ids=names.map((_,i)=>i);
+  // Keep saved IDs stable while showing the two acetate finishes together.
+  if(kind==='glasses')ids.splice(2,0,...ids.splice(8,1));
   if(tab===0&&filter)ids=ids.filter(i=>Boolean(clothes[i][3])===(filter===1));
-  total=Math.ceil(ids.length/8);page=Math.min(page,total-1);
+  const perPage=kind==='glasses'?9:8;
+  total=Math.ceil(ids.length/perPage);page=Math.min(page,total-1);
   const active=kind==='bg'?state.bg:state.pet[kind==='hair'?1:who][kind];
   let row='';
   if(tab<2){
@@ -84,7 +87,7 @@ function refresh(redraw=true){
   if(tab===2)row='<strong>Angela’nın saçı</strong>';
   if(tab===3)row='<strong>Arka plan seç</strong>';
   box.innerHTML=`<div class="pick">${row}</div><div class="grid ${kind}">`+
-    ids.slice(page*8,page*8+8).map(i=>`<button class="tile" ${selected(i===active)} data-act="item" data-val="${i}" title="${names[i]}">
+    ids.slice(page*perPage,(page+1)*perPage).map(i=>`<button class="tile" ${selected(i===active)} data-act="item" data-val="${i}" title="${names[i]}">
      ${i===active?checked:''}${!i&&accessories[kind]?icon('none'):kind==='bg'&&(i===1||i===7&&!state.photo)?`<span class="${i===1?'checker':'upload'}">${i===7?'+':''}</span>`:`<canvas width="${tab===3?180:200}" height="${tab===3?180:160}" data-id="${i}"></canvas>`}
      <span class="name">${names[i]}</span></button>`).join('')+'</div>';
   if(total>1)box.insertAdjacentHTML('beforeend',`<div class="pages"><button data-act="prev" aria-label="Önceki sayfa">${icon('back')}</button>${Array.from({length:total},(_,i)=>`<button class="dot" aria-label="Sayfa ${i+1}" data-act="page" data-val="${i}" ${selected(page===i)}></button>`).join('')}<button data-act="next" aria-label="Sonraki sayfa">${icon('next')}</button></div>`);
@@ -166,7 +169,7 @@ function like(i){
  const next=favorites.slice();
  if(i<0)next.unshift(savedDesign(state));else next.splice(i,1);
  if(next.length>maxFavorites||new Set(next.map(s=>s.photo).filter(Boolean)).size>maxPhotos)return notify('Favoriler dolu. Önce bir favoriyi kaldır.');
- try{localStorage.setItem(key,encode(next.concat(deferredFavorites)));favorites=next;prunePhotos();updatePreview();if($('#dialog').open)showFavorites();else notify(i<0?'Favorilere eklendi':'Favorilerden çıkarıldı')}
+ try{localStorage.setItem(key,encode(next.concat(deferredFavorites).map(storedFavorite)));favorites=next;prunePhotos();updatePreview();if($('#dialog').open)showFavorites();else notify(i<0?'Favorilere eklendi':'Favorilerden çıkarıldı')}
  catch{notify('Favori kaydedilemedi. Tarayıcı depolamasını kontrol et.')}
 }
 function stickerDialog(){
@@ -267,7 +270,7 @@ function shuffle(s){
  const rand=n=>Math.floor(Math.random()*n);
  s.bg=[0,2,3,4,5][rand(5)];
  for(const [i,p] of s.pet.entries()){
-  p.shirt=rand(clothes.length);p.hat=rand(8);p.glasses=rand(2)?rand(8):0;p.food=rand(3)?0:rand(4);
+  p.shirt=rand(clothes.length);p.hat=rand(8);p.glasses=rand(2)?rand(accessories.glasses.length):0;p.food=rand(3)?0:rand(4);
   if(i){p.hair=rand(accessories.hair.length);p.tint=rand(hairColors.length)}
  }
 }

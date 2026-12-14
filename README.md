@@ -24,7 +24,7 @@ node preview.cjs
 ## Kullanım
 
 - Tom, Angela veya İkisi seçeneklerinden birini seç. İkili görünümde Kıyafet ve Aksesuar sekmelerindeki Tom ve Angela düğmeleri düzenlenecek karakteri belirler.
-- Kıyafet altında Tümü menüsünden Formalar’ı seç. Yalovaspor ve Aydınspor burada ilk sayfada yer alıyor. 18 Süper Lig takımıyla birlikte toplam 20 arma var. Formalar kulüp renkleriyle hazırlanmış sponsorsuz yorumlar.
+- Kıyafet altında Tümü menüsünden Formalar’ı seç. Iğdırspor, Yalovaspor ve Aydınspor dahil 20 takım var. Formalar kulüp renkleriyle hazırlanmış sponsorsuz yorumlar.
 - Aksesuar altında Şapkalar menüsünden Gözlükler veya Yiyecekler’e geç. Her gruptan bir seçim yapabilirsin. İkili görünümde yavru kediler de eklenebilir.
 - Kıyafet sekmesinde karakter adının yanındaki Göbekli menüsünden Normal görünümü seçebilirsin. Normal görünümde Tom’un lacivert, Angela’nın pembe şortu üst kıyafetten bağımsız olarak sabit kalır. Her karakterin görünümü ayrı kaydedilir. Önceki favoriler Göbekli olarak açılır.
 - Saç altında Angela için kısa ve uzun kahküllü saç dahil beş model ve sekiz renk var. Arka plan için beş sahne, düz renk, şeffaflık ve kareye kırpılan kişisel fotoğraf seçenekleri mevcut.
@@ -65,7 +65,7 @@ Acil geri dönüş için Deployments altında saklanan başarılı bir üretim s
 
 ## Kaynaklar
 
-[TFF 2026–27 takımları](https://www.tff.org/default.aspx?pageID=198) ve [Transfermarkt listesi](https://www.transfermarkt.com.tr/super-lig/startseite/wettbewerb/TR1/saison_id/2026) esas alındı. Ek olarak [Yalovaspor](https://www.transfermarkt.com.tr/yalovaspor/startseite/verein/9935) ve [Aydınspor](https://www.transfermarkt.com.tr/aydinspor/startseite/verein/45468) eklendi. Armalar Transfermarkt sunucusundaki kulüp görsellerinden alındı ve `assets/teams/` içinde kulüp kimliğiyle saklandı. [Nunito yazı tipi](https://github.com/google/fonts/tree/main/ofl/nunito) lisansı `assets/OFL.txt` içinde ve HTML’ye gömülü.
+Forma seçkisinde [TFF 2026–27 takımları](https://www.tff.org/default.aspx?pageID=198) arasından kulüpler, [Iğdır FK](https://www.transfermarkt.com/76-igdir-belediye-spor/datenfakten/verein/74664), [Yalovaspor](https://www.transfermarkt.com.tr/yalovaspor/startseite/verein/9935) ve [Aydınspor](https://www.transfermarkt.com.tr/aydinspor/startseite/verein/45468) var. Armalar Transfermarkt sunucusundaki kulüp görsellerinden alındı ve `assets/teams/` içinde kulüp kimliğiyle saklandı. [Nunito yazı tipi](https://github.com/google/fonts/tree/main/ofl/nunito) lisansı `assets/OFL.txt` içinde ve HTML’ye gömülü.
 
 ## Lisans ve haklar
 

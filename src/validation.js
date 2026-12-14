@@ -38,6 +38,10 @@ function checkImage(bytes,type){
  return [w,h];
 }
 
+// Store club IDs so that a replaced kit never silently changes a saved team's identity.
+function storedFavorite(s){
+ return {...s,pet:s.pet.map(p=>({...p,club:clothes[p.shirt][3]||0}))};
+}
 function favoriteRecord(s){
  const index=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
  if(!s||!index(s.mode,3)||!index(s.bg,backgrounds.length)||!Array.isArray(s.pet)||s.pet.length!==2)return;
@@ -48,6 +52,12 @@ function favoriteRecord(s){
    if(!index(p[field],values.length))return;
    clean.pet[i][field]=p[field];
   }
+  if(p.club!==undefined){
+   if(p.club!==0||clothes[p.shirt][3]){
+    const kit=clothes.findIndex(item=>item[3]&&item[3]===p.club);
+    clean.pet[i].shirt=kit<0?0:kit;
+   }
+  }else if(p.shirt===11)clean.pet[i].shirt=0; // Retired kit in pre-ID favorites.
   clean.pet[i].normal=p.normal===true;
  }
  clean.mode=s.mode;

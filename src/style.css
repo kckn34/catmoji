@@ -90,6 +90,9 @@ select,#caption{outline-offset:2px;background:white;border:2px solid var(--line)
  .pick:has(.build) select{font-size:11px;padding-left:4px}
 }
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start}
+.grid.glasses{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.glasses .tile{height:clamp(66px,7.2vw,78px);gap:1px}
+.glasses .tile canvas{height:66%;width:92%}
 .tile{position:relative;background:#fcfafc;flex-direction:column;gap:5px;height:clamp(91px,9.25vw,111px);font-size:13px;letter-spacing:-.25px;border-radius:15px;justify-content:center}
 .tile canvas,.tile>.i-none,.tile>.checker,.upload{display:block;width:76%;height:64%;object-fit:contain;filter:drop-shadow(0 2px 1px #32132b20)}
 .tile>.i-none{color:#a59eab;padding:12px;stroke-width:1.6}

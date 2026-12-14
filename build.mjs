@@ -5,7 +5,7 @@ const text = f => read(f,'utf8').replace(/\r\n?/g,'\n');
 const image = f => f.startsWith('teams/')
  ? 'data:image/png;base64,'+read('assets/'+f+'.png').toString('base64')
  : 'data:image/webp;base64,'+read('assets/web/'+f+'.webp').toString('base64');
-const teams=['10484','11282','114','120','12382','126','141','1467','152','2293','2832','36','37951','39722','449','45468','6890','7160','820','9935'];
+const teams=['10484','11282','114','120','126','141','1467','152','2293','2832','36','37951','39722','449','45468','6890','7160','74664','820','9935'];
 const files = ['cats','normal','babies','hair','long','props','garden','scenes',...teams.map(id=>'teams/'+id)];
 const sources = Object.fromEntries(files.map(f=>[f.split('/').pop(),image(f)]));
 const html = text('src/editor.html')

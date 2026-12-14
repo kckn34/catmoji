@@ -11,7 +11,7 @@ const clothes=[
  ['Yalovaspor','#dd1631','#047452',9935],
  ['Aydınspor','#151515','#fff',45468,'half'],
  ['Alanyaspor','#ff7418','#16763a',11282],
- ['Amedspor','#007650','#dc1524',12382],
+ ['Iğdırspor','#008644','#ffffff',74664],
  ['Başakşehir','#fa7527','#19294d',6890,'solid'],
  ['Rizespor','#1253ac','#00a862',126],
  ['Çorum FK','#d12631','#19191d',37951,'half'],
@@ -40,7 +40,7 @@ const hairColors=['#793b20','#251d24','#eabc65','#ac3928','#ef79a5','#9265d3','#
 const hairNames=['Kestane','Siyah','Sarı','Kızıl','Pembe','Mor','Mavi','Gümüş'];
 const accessories={
  hat:['Yok','Şapka','Fiyonk','Taç','Bere','Noel','Çiçek','Silindir'],
- glasses:['Yok','Leopar','Siyah','Kalpli','Yuvarlak','Altın','Pembe','Kırmızı'],
+ glasses:['Yok','Leopar','Siyah','Kalpli','Yuvarlak','Altın','Pembe','Kırmızı','Düz siyah'],
  food:['Yok','Popeyes','Burger','Çay'],
  hair:['Doğal','Kahküllü','Dalgalı','Çift kuyruk','Çift topuz','Uzun kahküllü']
 };
@@ -95,7 +95,7 @@ function leopard(c){
  return c.createPattern(spots,'repeat');
 }
 // Round acetate front with high hinges. The transparent openings leave the eyes visible.
-function tortoiseshell(c){
+function acetateGlasses(c,black){
  const lens=new Path2D('M26 -14C25 -63 73 -77 116 -74 C169 -71 196 -49 191 6 C187 54 156 77 112 74 C64 71 30 33 26 -14Z');
  const frame=new Path2D('M-1 -61Q17 -61 30 -57Q37 -56 44 -62C76 -90 132 -91 179 -70Q196 -64 218 -61Q224 -60 222 -44Q204 -41 203 -17C200 49 173 84 113 83C57 82 19 37 13 -12Q12 -41 -1 -41Z');
  frame.addPath(lens);
@@ -103,27 +103,31 @@ function tortoiseshell(c){
   c.save();c.scale(sign,1);
   c.fillStyle=gradient(c,[80,-85,135,72],[[0,'#fff4'],[.5,'#fff0'],[1,'#fff2']]);c.fill(lens);
   c.shadowColor='#230f1460';c.shadowBlur=4;c.shadowOffsetY=4;
-  c.fillStyle=gradient(c,[0,-85,0,84],[[0,'#241516'],[.39,'#331911'],[.65,'#1e1010'],[1,'#402116']]);
+  c.fillStyle=gradient(c,[0,-85,0,84],black
+   ? [[0,'#232327'],[.39,'#09090a'],[.65,'#111113'],[1,'#1a1a1d']]
+   : [[0,'#241516'],[.39,'#331911'],[.65,'#1e1010'],[1,'#402116']]);
   c.fill(frame,'evenodd');c.shadowColor='transparent';
-  c.save();c.clip(frame,'evenodd');
-  // Stagger the caramel flecks on the left and right halves.
-  const flecks=[[6,-49],[31,-42],[21,-14],[60,-68],[78,-80],[121,-79],[162,-73],[197,-59],[200,-29],[196,10],[180,41],[162,68],[115,80],[71,68],[43,42],[25,18]];
-  flecks.forEach(([x,y],i)=>{
-   c.save();c.translate(x+(sign<0?7:0),y);c.rotate(i*1.7+sign);
-   c.fillStyle=gradient(c,[-10,0,9,1],[[0,'#773608'],[.56,i%3?'#db8731':'#a05b1e'],[1,'#6a3012']]);
-   c.fill(new Path2D('M-9 -7L-1 -10L4 -5L9 -8L7 8L-3 11L-6 3Z'));c.restore();
-  });
-  c.restore();
-  c.strokeStyle='#1a0d0bba';c.lineWidth=1.8;c.stroke(frame);
-  c.strokeStyle='#fff3da99';c.lineCap='round';c.lineWidth=2.2;
+  if(!black){
+   c.save();c.clip(frame,'evenodd');
+   // Stagger the caramel flecks on the left and right halves.
+   const flecks=[[6,-49],[31,-42],[21,-14],[60,-68],[78,-80],[121,-79],[162,-73],[197,-59],[200,-29],[196,10],[180,41],[162,68],[115,80],[71,68],[43,42],[25,18]];
+   flecks.forEach(([x,y],i)=>{
+    c.save();c.translate(x+(sign<0?7:0),y);c.rotate(i*1.7+sign);
+    c.fillStyle=gradient(c,[-10,0,9,1],[[0,'#773608'],[.56,i%3?'#db8731':'#a05b1e'],[1,'#6a3012']]);
+    c.fill(new Path2D('M-9 -7L-1 -10L4 -5L9 -8L7 8L-3 11L-6 3Z'));c.restore();
+   });
+   c.restore();
+  }
+  c.strokeStyle=black?'#040405':'#1a0d0bba';c.lineWidth=1.8;c.stroke(frame);
+  c.strokeStyle=black?'#ffffff59':'#fff3da99';c.lineCap='round';c.lineWidth=2.2;
   c.stroke(new Path2D('M47 -61 Q84 -91 139 -79 M158 65 Q144 75 119 76 M4 -58Q13 -58 19 -56'));
-  for(const x of [199,211])ellipse(c,x,-52,2.8,2.8,'#ffdfaa');
+  for(const x of [199,211])ellipse(c,x,-52,2.8,2.8,black?'#bfc0c5':'#ffdfaa');
   c.strokeStyle='#fffcf39e';c.lineWidth=5;c.stroke(new Path2D('M53 -45Q67 -58 87 -60'));
   c.restore();
  }
 }
 function glasses(c,id){
- if(id===1){tortoiseshell(c);return}
+ if(id===1||id===8){acetateGlasses(c,id===8);return}
  if(id===2||id===3){sprite(c,id===2?3:4,0,0,440,177);return}
  const gold=id===5,rx=83,ry=78;
  const rim=[,,,, '#261d29','#e4ae4b','#f7459a','#b70024'][id];

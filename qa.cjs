@@ -242,6 +242,30 @@ const {chromium,webkit,firefox}=require('playwright'),fs=require('node:fs'),shar
   await click('next');
  }
  assert.equal(new Set(teams).size,20);console.log('Teams:',teams.join(', '));
+ assert(teams.includes('Iğdırspor'));
+ await p.setViewportSize({width:1280,height:800});
+ await click('item',11);await click('who',1);await click('item',11);
+ await click('tab',1);await p.selectOption('.select select',{label:'Gözlükler'});
+ assert.deepEqual((await p.locator('.glasses .name').allTextContents()).slice(0,3),['Yok','Leopar','Düz siyah']);
+ assert.equal(await p.locator('.glasses .tile').count(),9);
+ await click('item',8);await click('who',0);await click('item',1);
+ await snap('igdir-glasses');
+ await click('item',8);
+ await p.locator('#preview').screenshot({path:'qa/igdir-black.png'});
+ const kits=await p.evaluate(()=>{
+  const legacy=initial();legacy.pet[0].shirt=11;legacy.pet[1].shirt=9;
+  return [favoriteRecord(legacy).pet.map(p=>p.shirt),favoriteRecord(storedFavorite(state)).pet.map(p=>[p.shirt,p.glasses])];
+ });
+ assert.deepEqual(kits,[[0,9],[[11,8],[11,8]]]);
+ await click('like');await p.reload();await p.waitForSelector('.tile');
+ await click('favorites');await click('restore',0);
+ assert(await p.evaluate(()=>state.pet.every(p=>p.shirt===11&&p.glasses===8)));
+ await click('tab',1);await p.selectOption('.select select',{label:'Gözlükler'});
+ await p.setViewportSize({width:320,height:750});
+ await snap('igdir-mobile');
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await click('sticker');await take(1);
+ console.log('Kit, black acetate, favorites and sticker OK');
  for(const ios of [false,true]){
   const mob=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:375,height:710},userAgent:ios?'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)':'Mozilla/5.0 (Linux; Android 15)'});
   mob.setDefaultTimeout(4000);
