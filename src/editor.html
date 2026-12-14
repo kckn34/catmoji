@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f5">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Catmoji • Sticker ve profil resmi oluştur</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span id="mark"></span>catmoji</div>
+  <div class="actions">
+   <button class="help" data-act="help" aria-label="Nasıl kullanılır?"><i data-icon="help"></i><span>Nasıl kullanılır?</span></button>
+   <button class="help" data-act="info" aria-label="Proje hakkında"><i data-icon="info"></i><span>Proje hakkında</span></button>
+   <button class="favorites press" data-act="favorites" aria-label="Favorilerim"><i data-icon="heart"></i><span>Favorilerim</span><span id="count" hidden></span></button>
+  </div>
+</div></header>
+<div id="doodles" aria-hidden="true"></div>
+<main>
+ <section class="left" aria-label="Önizleme">
+  <div class="panel photo">
+   <div id="stage" class="checker">
+    <canvas id="preview" width="960" height="960" aria-label="Catmoji önizlemesi"></canvas>
+    <button class="round" id="like" data-act="like" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-icon="heart"></i></button>
+    <button class="round" id="expand" data-act="expand" title="Büyüt" aria-label="Büyüt"><i data-icon="expand"></i></button>
+   </div>
+   <div class="tools">
+    <button id="undo" data-act="undo" aria-label="Geri al" title="Geri al"><i data-icon="undo"></i></button>
+    <button id="redo" data-act="redo" aria-label="Yinele" title="Yinele"><i data-icon="redo"></i></button>
+    <span class="divider"></span>
+    <button data-act="reset" aria-label="Sıfırla" title="Sıfırla"><i data-icon="reset"></i></button>
+    <button class="shuffle press" data-act="shuffle"><i data-icon="dice"></i>Rastgele</button>
+   </div>
+  </div>
+  <div class="downloads">
+   <button class="press pink" data-act="save"><i data-icon="download"></i>İndir</button>
+   <button class="press green" data-act="sticker"><i data-icon="wa"></i>WhatsApp Sticker</button>
+  </div>
+ </section>
+ <section class="panel editor" aria-label="Catmoji düzenleyici">
+   <h1>Karakter seç</h1>
+   <div id="characters"></div>
+   <nav id="tabs" aria-label="Düzenleme araçları"></nav>
+   <div id="options"></div>
+ </section>
+</main>
+<button id="miniPreview" data-act="expand" aria-label="Önizlemeyi büyüt" hidden><canvas class="checker" width="280" height="280"></canvas></button>
+<dialog id="dialog" aria-labelledby="modalTitle"><div id="modal"></div></dialog>
+<template id="help-tr">
+ <p><b>1. Karakterini seç.</b> İkisi seçiliyken Tom ve Angela’yı ayrı ayrı giydirebilirsin. Kıyafet sekmesinde her biri için Normal veya Göbekli seçebilirsin.</p>
+ <p><b>2. Tarzını oluştur.</b> Aksesuar menüsünden şapka, gözlük ve yiyecek seç. Saç sekmesinde Angela’nın saçını değiştir. Fotoğraf için en fazla 12 MB ve 25 megapiksel boyutunda sabit bir JPEG, PNG veya WebP seç.</p>
+ <p><b>3. Kaydet.</b> Kalbe dokunarak tasarımını bu tarayıcıda sakla. Profil resmi için İndir’e dokun. Çıkartma için WhatsApp Sticker’a dokunup görseli kaydet. WhatsApp’ta Çıkartmalar → Oluştur’u açıp görseli seç.</p>
+</template>
+<template id="help-en">
+ <p><b>1. Choose your character.</b> Select İkisi to dress Tom and Angela separately. In Kıyafet, choose Normal or Göbekli for each character.</p>
+ <p><b>2. Create your look.</b> Choose hats, glasses and food in Aksesuar. Change Angela’s hairstyle in Saç. For photo backgrounds, choose a still JPEG, PNG or WebP up to 12 MB and 25 megapixels.</p>
+ <p><b>3. Save your design.</b> Tap the heart to save it in this browser. Tap İndir for a profile picture. For a sticker, tap WhatsApp Sticker and save the image. In WhatsApp, open Stickers → Create and select your image.</p>
+</template>
+<template id="info-tr">
+ <p class="intro">Catmoji yalnızca eğlence amacıyla geliştirilmiş, bağımsız, açık kaynak kodlu ve ticari amaç taşımayan bir hayran projesidir.</p>
+ <p>Uygulamayı kullanmak tamamen ücretsizdir. Üyelik, abonelik veya ödeme gerekmez.</p>
+ <p>Catmoji’nin Outfit7, Talking Tom &amp; Friends, WhatsApp, Popeyes, Twitter (X), herhangi bir futbol kulübü veya uygulamada yer alan başka bir markayla resmî bağlantısı yoktur. Bu kuruluşlar projeyi desteklemez, onaylamaz veya finanse etmez.</p>
+ <section>
+  <h3>Telif Hakları ve Fikrî Mülkiyet</h3>
+  <p>Üçüncü taraflara ait karakterler, marka isimleri, logolar, ticari markalar ve koruma altındaki diğer içeriklerin hakları ilgili hak sahiplerine aittir.</p>
+  <p>Bu içerikler üzerinde mülkiyet hakkı iddia etmiyoruz. Uygulamada yer almaları resmî iş birliği, onay veya sponsorluk anlamına gelmez.</p>
+  <p>Projenin açık kaynak lisansı (MIT) yalnızca özgün yazılım kodunu kapsar. Üçüncü taraflara ait fikrî mülkiyet unsurları için kullanım hakkı veya izin sağlamaz.</p>
+ </section>
+ <section>
+  <h3>Gizlilik</h3>
+  <p>Fotoğraflarınız ve yazılarınız cihazınızda işlenir. Editör bunları sunucuya göndermez, reklam veya takip çerezi kullanmaz. Kalbe dokunduğunuzda tasarımınız, seçili arka plan fotoğrafınızla birlikte bu tarayıcıda saklanır. Favorilerim’den silebilirsiniz. Nerede paylaşacağınızı siz seçersiniz.</p>
+  <p>Siteyi açtığınızda barındırma sağlayıcısı Cloudflare, sayfayı sunmak ve korumak için IP adresiniz gibi bağlantı bilgilerini işleyebilir.</p>
+ </section>
+ <section>
+  <h3>Hak Sahibi Bildirimleri</h3>
+  <p>Fikrî mülkiyet haklarına saygı duyuyoruz. Hak sahibi veya yetkili temsilcisiyseniz ve bir içeriğin haklarınızı ihlal ettiğini düşünüyorsanız bize e-posta gönderebilirsiniz.</p>
+  <p>Bildiriminizi en kısa sürede değerlendirir, gerektiğinde içeriği düzenlemek veya kaldırmak dahil uygun adımları atarız.</p>
+  <p>Lütfen ilgili içeriği tarif edin ve hak sahipliğinizi belirlememize yardımcı olacak bilgileri paylaşın.</p>
+  <a class="press pink report" href="mailto:kckn34@gmail.com">Telif Hakkı Bildirimi</a>
+ </section>
+</template>
+<template id="info-en">
+ <p class="intro">Catmoji is an unofficial, independent, non-commercial, open-source fan project created solely for entertainment.</p>
+ <p>The application is completely free to use. No registration, subscription or payment is required.</p>
+ <p>Catmoji is not affiliated with, endorsed by, sponsored by or officially associated with Outfit7, Talking Tom &amp; Friends, WhatsApp, Popeyes, Twitter (X), any football club or any other third-party brand featured in the application.</p>
+ <section>
+  <h3>Copyright &amp; Intellectual Property</h3>
+  <p>All third-party characters, brand names, trademarks, logos and other protected assets belong to their respective rights holders.</p>
+  <p>We claim no ownership of these assets. Their inclusion does not imply any official affiliation, endorsement or sponsorship.</p>
+  <p>The project’s open-source license (MIT) applies only to its original software code. It grants no rights or permissions to use third-party intellectual property.</p>
+ </section>
+ <section>
+  <h3>Privacy</h3>
+  <p>The editor processes photos and text on your device. It sends neither to a server and uses no ads or tracking cookies. Tap the heart to save your design, including any selected background photo, in this browser. Remove it in Favorilerim. You choose where to share it.</p>
+  <p>When you open the site, our host Cloudflare may process connection details such as your IP address to deliver and secure the page.</p>
+ </section>
+ <section>
+  <h3>Rights Holder Requests</h3>
+  <p>We respect intellectual property rights. If you are a rights holder or an authorized representative and believe that any content in the application infringes your rights, please email us.</p>
+  <p>We will promptly review your request and take appropriate action, including modifying or removing the content where necessary.</p>
+  <p>Please describe the content in question and include enough information to help us identify your rights.</p>
+  <a class="press pink report" href="mailto:kckn34@gmail.com">Report an IP Concern</a>
+ </section>
+</template>
+<div role="status" id="toast"></div>
+<script>
+'use strict';
+const sources=/*IMAGES*/;
+/*APP*/
+</script>
+<!--FONT_LICENSE-->
+</body></html>
