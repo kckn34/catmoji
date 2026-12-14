@@ -12,7 +12,7 @@ const html = text('src/editor.html')
  .replace('/*STYLES*/',()=>text('src/style.css').replace('NUNITO_URL','data:font/ttf;base64,'+read('assets/nunito.ttf').toString('base64')))
  .replace('/*IMAGES*/',()=>JSON.stringify(sources))
  .replace('/*APP*/',()=>['icons','items','shirt','render','validation','app'].map(f=>text('src/'+f+'.js')).join('\n'))
- .replace('<!--FONT_LICENSE-->',()=> '<!-- Nunito\n'+text('assets/OFL.txt')+'\n-->');
+ .replace('<!--FONT_LICENSE-->',()=> '<!--\n'+text('LICENSE')+'\nNunito\n'+text('assets/OFL.txt')+'\n-->');
 const inline=tag=>html.split('<'+tag+'>')[1].split('</'+tag+'>')[0];
 const hash=tag=>createHash('sha256').update(inline(tag)).digest('base64');
 new Script(inline('script'));

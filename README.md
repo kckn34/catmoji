@@ -2,6 +2,10 @@
 
 Catmoji bağımsız, ücretsiz, kâr amacı gütmeyen ve açık kaynak kodlu bir hobi projesidir. Tarayıcıda profil resmi ve çıkartma hazırlayabilirsin. Üyelik veya ödeme gerekmez. Twitter (X), Outfit7, Talking Tom & Friends, WhatsApp, Popeyes, kulüpler veya diğer markalarla resmî bağlantısı ya da sponsorluk ilişkisi yoktur.
 
+## Uygulamayı aç
+
+[Catmoji’yi tarayıcıda aç](https://catmoji.pages.dev/). Bazı ağlarda `pages.dev` adreslerine erişim kısıtlı olabilir. Böyle bir durumda [GitHub sürümlerinden](https://github.com/kckn34/catmoji/releases/latest) `catmoji.html` dosyasını indirip yerel olarak açabilirsin. Çevrimdışı kopya otomatik güncellenmez. Sürüm değiştirmeden önce önemli tasarımlarını indir.
+
 ## Hızlı başlangıç
 
 Git ve Node.js 22 veya 24 ile aşağıdaki komutları çalıştır. Derleme ve yerel önizleme için paket kurulumu veya gizli değişken gerekmez.
