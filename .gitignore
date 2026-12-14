@@ -8,6 +8,7 @@
 !/SECURITY.md
 !/PRIVACY.md
 !/build.mjs
+!/vercel.json
 !/qa.cjs
 !/preview.cjs
 !/src/

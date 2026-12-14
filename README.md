@@ -49,7 +49,13 @@ node preview.cjs
 
 Statik istekler [Pages fiyatlandırmasına](https://developers.cloudflare.com/pages/functions/pricing/) göre ücretsiz ve sınırsızdır. Free planda hesap başına ayda 500 derleme, aynı anda bir derleme, derleme başına 20 dakika, site başına 20.000 dosya ve dosya başına 25 MiB [sınırı](https://developers.cloudflare.com/pages/platform/limits/) vardır. Derleme kotası ziyaretçi kotası değildir. Yeni derleme engellenirse Pages panelinden durumu kontrol et ve kotanın yenilenmesini bekle. Uygulama ücretli plana geçiş yapmaz. Sağlayıcının kesinti veya kota sayfalarını editör denetleyemez.
 
-### Güncelleme ve geri dönüş
+## Vercel Hobby
+
+GitHub projesini kişisel Hobby hesabına aktarırken yalnızca Catmoji deposunu seç. Framework Preset olarak Other kullan. Kök dizini değiştirme. Derleme ve kurulum ayarlarını `vercel.json` belirler. Projenin üretim dalı `main` olmalı. Diğer dallarda otomatik dağıtım kapalıdır.
+
+`node build.mjs --vercel` Cloudflare çıktısına ek olarak [Vercel Build Output API](https://vercel.com/docs/build-output-api/v3) için `.vercel/output` oluşturur. İki HTML dosyasını ve aynı içerik güvenliği politikasını kullanır. Sunucu fonksiyonu, veri tabanı ve ücretli hizmet gerekmez. [Hobby kullanım sınırlarına](https://vercel.com/docs/plans/hobby) ulaşıldığında ilgili hizmet geçici olarak durabilir.
+
+## Güncelleme ve geri dönüş
 
 Değişikliği yerelde derle ve test et. Yayına girecek dosyaları `git diff --cached` ile incele. İncelenmiş değişiklikleri `main` dalına gönderdiğinde [Pages Git entegrasyonu](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) bağlıysa otomatik derleme başlar. Derleme durumunu Deployments ekranında kontrol et.
 

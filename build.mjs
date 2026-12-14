@@ -34,3 +34,32 @@ for(const [name,content] of Object.entries(output)){
  console.log(name,size,'bytes');
 }
 write('index.html',html);
+
+// Vercel Build Output API v3. Reuse the hashes of the exact bytes served on Pages.
+if(process.argv.includes('--vercel')){
+ const folder='.vercel/output';
+ const staticDir=folder+'/static';
+ mkdirSync(staticDir,{recursive:true});
+ const checkDir=(path,allowed)=>{
+  if(!lstatSync(path).isDirectory()||readdirSync(path).some(name=>!allowed.includes(name)))
+   throw Error('Unexpected Vercel output in '+path);
+ };
+ checkDir(folder,['config.json','static']);
+ checkDir(staticDir,['index.html','404.html']);
+ const responseHeaders={};
+ for(const line of headers.trim().split('\n').slice(1)){
+  const field=line.trim();
+  if(field==='! Access-Control-Allow-Origin')continue;
+  const colon=field.indexOf(':');
+  if(colon<1)throw Error('Invalid HTTP header');
+  responseHeaders[field.slice(0,colon)]=field.slice(colon+1).trim();
+ }
+ const routes=[
+  {src:'/(.*)',headers:responseHeaders,continue:true},
+  {src:'/',dest:'/index.html'},
+  {handle:'filesystem'},
+  {src:'/(.*)',dest:'/404.html',status:404}
+ ];
+ write(folder+'/config.json',JSON.stringify({version:3,routes},null,2));
+ for(const name of ['index.html','404.html'])write(staticDir+'/'+name,output[name]);
+}
