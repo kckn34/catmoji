@@ -4,7 +4,9 @@ Catmoji bağımsız, ücretsiz, kâr amacı gütmeyen ve açık kaynak kodlu bir
 
 ## Uygulamayı aç
 
-[Catmoji’yi tarayıcıda aç](https://catmoji.pages.dev/). Bazı ağlarda `pages.dev` adreslerine erişim kısıtlı olabilir. Böyle bir durumda [GitHub sürümlerinden](https://github.com/kckn34/catmoji/releases/latest) `catmoji.html` dosyasını indirip yerel olarak açabilirsin. Çevrimdışı kopya otomatik güncellenmez. Sürüm değiştirmeden önce önemli tasarımlarını indir.
+[Catmoji’yi Vercel’de aç](https://catmoji-tr.vercel.app/) veya [Cloudflare Pages adresini kullan](https://catmoji.pages.dev/). Bazı ağlarda `pages.dev` adreslerine erişim kısıtlı olabilir. İki adreste aynı düzenleyici vardır. Favorilerini görmek için onları kaydettiğin adresi ve tarayıcıyı kullan.
+
+Çevrimdışı kullanım için [GitHub sürümlerinden](https://github.com/kckn34/catmoji/releases/latest) `catmoji.html` dosyasını indirip yerel olarak açabilirsin. Çevrimdışı kopya otomatik güncellenmez. Sürüm değiştirmeden önce önemli tasarımlarını indir.
 
 ## Hızlı başlangıç
 
@@ -51,7 +53,7 @@ Statik istekler [Pages fiyatlandırmasına](https://developers.cloudflare.com/pa
 
 ## Vercel Hobby
 
-GitHub projesini kişisel Hobby hesabına aktarırken yalnızca Catmoji deposunu seç. Framework Preset olarak Other kullan. Kök dizini değiştirme. Derleme ve kurulum ayarlarını `vercel.json` belirler. Projenin üretim dalı `main` olmalı. Diğer dallarda otomatik dağıtım kapalıdır.
+GitHub projesini kişisel Hobby hesabına aktarırken yalnızca Catmoji deposunu seç. Framework Preset olarak Other kullan. Kök dizini değiştirme. Derleme ve kurulum ayarlarını `vercel.json` belirler. Projenin üretim dalı `main` olmalı. Diğer dallarda otomatik dağıtım kapalıdır. Kendi kopyanı yayımlarken `build.mjs` içindeki `Access-Control-Allow-Origin` değerini kendi HTTPS adresinle değiştir.
 
 `node build.mjs --vercel` Cloudflare çıktısına ek olarak [Vercel Build Output API](https://vercel.com/docs/build-output-api/v3) için `.vercel/output` oluşturur. İki HTML dosyasını ve aynı içerik güvenliği politikasını kullanır. Sunucu fonksiyonu, veri tabanı ve ücretli hizmet gerekmez. [Hobby kullanım sınırlarına](https://vercel.com/docs/plans/hobby) ulaşıldığında ilgili hizmet geçici olarak durabilir.
 

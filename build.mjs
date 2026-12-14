@@ -46,7 +46,8 @@ if(process.argv.includes('--vercel')){
  };
  checkDir(folder,['config.json','static']);
  checkDir(staticDir,['index.html','404.html']);
- const responseHeaders={};
+ // Vercel otherwise serves static files with a wildcard CORS header.
+ const responseHeaders={'Access-Control-Allow-Origin':'https://catmoji-tr.vercel.app'};
  for(const line of headers.trim().split('\n').slice(1)){
   const field=line.trim();
   if(field==='! Access-Control-Allow-Origin')continue;

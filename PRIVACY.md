@@ -10,7 +10,7 @@ Kalbe dokunduğunda seçimlerin, yazın ve o anda arka plan olarak kullanılan f
 
 ## Siteye bağlanırken
 
-`pages.dev` adresinde [Cloudflare](https://www.cloudflare.com/privacypolicy/), `vercel.app` adresinde [Vercel](https://vercel.com/legal/privacy-policy) sayfayı sunmak ve trafiği korumak için IP adresi ve tarayıcı bilgileri gibi bağlantı verilerini işleyebilir. Favoriler iki adres arasında aktarılmaz. GitHub'daki kaynak kodunu ziyaret edersen [GitHub'ın gizlilik politikası](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) geçerlidir.
+`pages.dev` adresinde [Cloudflare](https://www.cloudflare.com/privacypolicy/), `vercel.app` adresinde [Vercel](https://vercel.com/legal/privacy-notice) sayfayı sunmak ve trafiği korumak için IP adresi ve tarayıcı bilgileri gibi bağlantı verilerini işleyebilir. Favoriler iki adres arasında aktarılmaz. GitHub'daki kaynak kodunu ziyaret edersen [GitHub'ın gizlilik politikası](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) geçerlidir.
 
 ## Paylaşım
 
